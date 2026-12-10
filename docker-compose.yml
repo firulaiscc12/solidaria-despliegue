@@ -1,0 +1,19 @@
+services:
+  backend:
+    image: ${REGISTRY}/solidaria-back:1.0
+    container_name: solidaria-back
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${DDL_AUTO}
+
+  frontend:
+    image: ${REGISTRY}/solidaria-front:1.0
+    container_name: solidaria-front
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
